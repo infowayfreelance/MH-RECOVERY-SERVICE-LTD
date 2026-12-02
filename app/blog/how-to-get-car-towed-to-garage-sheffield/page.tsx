@@ -5,11 +5,11 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { SITE_URL, BUSINESS } from '@/lib/siteConfig';
 const title = "How to Get Your Car Towed to a Garage in Sheffield: A Step-by-Step Guide";
-const description = "Need your car towed to a garage in Sheffield? What to sort with the garage first, what to tell the recovery driver, MOT rules, and how the tow usually works.";
+const description = "How to get your car towed to a garage in Sheffield: check your breakdown cover, agree it with the garage, what to tell the recovery driver and MOT rules.";
 const path = "/blog/how-to-get-car-towed-to-garage-sheffield";
 const featuredImage = "/blog-car-towed-to-garage-sheffield-featured.webp";
 export const metadata: Metadata = {
-    title: "How to Get Your Car Towed to a Garage in Sheffield", description,
+    title: "How to Get a Car Towed to a Garage, Sheffield | MH Recovery", description,
     alternates: { canonical: path },
     openGraph: { title, description, url: `${SITE_URL}${path}`, siteName: BUSINESS.name, locale: 'en_GB', type: 'article', images: [{ url: featuredImage, alt: title }] },
     twitter: { card: 'summary_large_image', title, description, images: [featuredImage] },
@@ -23,13 +23,33 @@ const breadcrumbSchema = {
     ],
 };
 const articleSchema = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    datePublished: '2026-11-21',
-    dateModified: '2026-11-23',
-    url: `${SITE_URL}${path}`, image: `${SITE_URL}${featuredImage}`,
-    author: { '@type': 'Organization', name: BUSINESS.name, url: SITE_URL },
-    publisher: { '@type': 'Organization', name: BUSINESS.name, url: SITE_URL },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://mhrecoveryserviceltd.co.uk/blog/how-to-get-car-towed-to-garage-sheffield#article",
+  "headline": "How to Get Your Car Towed to a Garage in Sheffield: A Step-by-Step Guide",
+  "description": "How to get your car towed to a garage in Sheffield: check your breakdown cover, agree it with the garage, what to tell the recovery driver and MOT rules.",
+  "url": "https://mhrecoveryserviceltd.co.uk/blog/how-to-get-car-towed-to-garage-sheffield",
+  "image": "https://mhrecoveryserviceltd.co.uk/blog-car-towed-to-garage-sheffield-featured.webp",
+  "inLanguage": "en-GB",
+  "datePublished": "2026-11-21",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "MH Recovery Service Ltd",
+    "url": "https://mhrecoveryserviceltd.co.uk"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MH Recovery Service Ltd",
+    "url": "https://mhrecoveryserviceltd.co.uk"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mhrecoveryserviceltd.co.uk/blog/how-to-get-car-towed-to-garage-sheffield"
+  },
+  "about": {
+    "@id": "https://mhrecoveryserviceltd.co.uk/services/car-towing-sheffield"
+  }
 };
 const faqs = [
   {
@@ -55,16 +75,39 @@ const faqs = [
   {
     "q": "How is the price of a garage tow worked out?",
     "a": "The distance, collection and delivery access, and vehicle condition affect the job. Give the operator those details and confirm the quote before agreeing. Report any later change to the destination or condition."
+  },
+  {
+    "q": "Will my breakdown cover tow my car to a garage?",
+    "a": "It depends on your policy. Some breakdown cover includes recovery to a garage, sometimes only to the nearest one or within a set distance. Check your policy documents or ask your provider before booking a separate tow, so you don't arrange the same job twice."
+  },
+  {
+    "q": "Can an automatic or four-wheel-drive car be towed to a garage?",
+    "a": "Check the vehicle handbook first: some automatics and four-wheel-drive cars must not be towed with their driven wheels on the road. Tell the operator the transmission type when you book so loading can be planned around it."
+  },
+  {
+    "q": "My car is in a car park. Can it still go to the garage?",
+    "a": "Usually, but tell the operator the car park's name, the level or row and whether there is a height barrier or a staffed exit. Our guide to car park recovery in Sheffield explains what to check."
+  },
+  {
+    "q": "Can my car be towed to a garage outside Sheffield?",
+    "a": "Yes, if the garage can receive it. Give the full address and a contact there when you book. Our guide to long-distance car recovery costs explains what affects a longer trip."
   }
 ];
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${SITE_URL}${path}#faq`,
   mainEntity: faqs.map(({ q, a }) => ({
     '@type': 'Question', name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 }
+const linkedFaqAnswers = [
+<>It depends on your policy. Some breakdown cover includes recovery to a garage, sometimes only to the nearest one or within a set distance. Check your policy documents or ask your provider before booking a separate tow, so you don&apos;t arrange the same job twice.</>,
+<>Check the vehicle handbook first: some automatics and four-wheel-drive cars must not be towed with their driven wheels on the road. Tell the operator the transmission type when you book so loading can be planned around it.</>,
+<>Usually, but tell the operator the car park&apos;s name, the level or row and whether there is a height barrier or a staffed exit. Our guide to <Link href="/blog/car-park-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">car park recovery in Sheffield</Link> explains what to check.</>,
+<>Yes, if the garage can receive it. Give the full address and a contact there when you book. Our guide to <Link href="/blog/long-distance-car-recovery-cost-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">long-distance car recovery costs</Link> explains what affects a longer trip.</>
+];
 export default function CarTowedToGarageSheffieldPage() {
   return (
     <>
@@ -93,7 +136,7 @@ export default function CarTowedToGarageSheffieldPage() {
         </section>
 
 <article className="py-10 md:py-16 px-4 md:px-6"><div className="max-w-3xl mx-auto">
-<p className="text-on-surface-variant text-sm font-sans mb-6">Last updated: <time dateTime="2026-11-23">23 November 2026</time></p>
+<p className="text-on-surface-variant text-sm font-sans mb-6">Last updated: <time dateTime="2026-12-02">2 December 2026</time></p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">You have found a garage to look at the car. Now you need to get it there. Perhaps it will not start outside your house, or it is sitting at a workshop that cannot do the repair you need.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Getting your car to a garage starts with confirming that someone can receive it. This Sheffield guide takes you through the calls, the collection details and the handover, so everyone knows what is happening.</p>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">What is the easiest way to arrange a tow to a garage?</h2><div className="h-1 w-10 bg-primary mb-6" />
@@ -101,6 +144,7 @@ export default function CarTowedToGarageSheffieldPage() {
 <ol className="list-decimal pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li>Check whether the car can safely and legally be driven. If it cannot, explain the problem when asking about recovery.</li><li>Ask the garage to accept the car and give you its delivery instructions.</li><li>Share the collection point, destination, vehicle details and access information with the operator.</li><li>Agree the quote and collection arrangements before booking.</li><li>Get the keys and belongings sorted, then confirm the handover at the garage.</li></ol>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">For a car already parked safely, you can work through these steps without rushing. If you have stopped beside a busy road, deal with safety first. Call 999 if anyone is in immediate danger.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Our <Link href="/services/car-towing-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">car towing in Sheffield service</Link> covers planned moves as well as cars that cannot be driven. Tell us which situation you are in, rather than worrying about choosing the right recovery term.</p>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Before you book anyone, check whether your breakdown cover already includes a tow to a garage (see below).</p>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Does your car need towing, or could you drive it?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">That depends on its condition and legal status. Being close to the garage does not make an unsafe car suitable for the road, and a running engine does not answer every roadworthiness question.</p>
@@ -109,6 +153,10 @@ export default function CarTowedToGarageSheffieldPage() {
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">The vehicle must also remain roadworthy. Otherwise, GOV.UK says repairs are needed before driving. If you need it moved to another repairer, discuss recovery rather than assuming a booked appointment makes the journey acceptable. This is practical guidance, not legal advice.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">A car that will not start may need a different first step. Explain the symptoms when you call. If a battery problem seems likely, our <Link href="/services/jump-starts-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">jump starts page</Link> explains that service, without assuming every non-starter needs a tow.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">For a damaged tyre, ask about <Link href="/services/tyre-damage-assistance-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">tyre damage assistance</Link>. Do not drive on a flat just because the garage is nearby. The useful question is what help suits the fault, rather than how little distance you could risk travelling.</p>
+</section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Does your breakdown cover already include a tow?</h2><div className="h-1 w-10 bg-primary mb-6" />
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Check this before you pay for a separate tow. Some breakdown cover includes recovery to a garage, sometimes only to the nearest one or within a set distance, and some only applies at home or away from home.</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li>Find your policy documents or the provider&apos;s app and look for <strong>&quot;recovery&quot;</strong> or <strong>&quot;onward travel&quot;</strong>.</li><li>If you are covered, ask the provider whether they will take the car to <strong>your</strong> garage, or only the nearest one.</li><li>If you are not covered, or the provider can&apos;t take it where you need it, book a local tow as in the steps below.</li></ul>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Step 1: What should you agree with the garage?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <div className="relative h-56 sm:h-72 md:h-80 overflow-hidden rounded-xl mb-6"><Image src="/blog-towed-garage-call-garage-first.webp" alt="Driver on the phone to a garage beside a car that will not start on a driveway" fill loading="lazy" sizes="(max-width: 768px) 100vw, 768px" className="object-cover" /></div>
@@ -153,17 +201,26 @@ export default function CarTowedToGarageSheffieldPage() {
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">At the destination, the agreed receiving instructions should explain where the car and keys go. If the garage has named a staff member, make sure that detail travels with the booking. Confirm any key-drop arrangement with the garage itself.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">After delivery, check with the garage that it has the vehicle and keys. Confirm the next repair step separately. Getting the car to the workshop does not by itself confirm a diagnosis or mean repair work has already begun.</p>
 </section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Where is the car now? Home, street, car park or roadside</h2><div className="h-1 w-10 bg-primary mb-6" />
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Where the car is changes what you need to sort out first:</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li><strong>On your drive or outside your home:</strong> make sure the recovery vehicle can get close and the car isn&apos;t blocked in.</li><li><strong>In a car park:</strong> note the car park&apos;s name, the level or row and any height barrier. See <Link href="/blog/car-park-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">car park recovery in Sheffield</Link>.</li><li><strong>On the street:</strong> if it has to stay overnight, read <Link href="/blog/leaving-a-broken-down-car-on-the-road-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">leaving a broken-down car on the road</Link>.</li><li><strong>On the M1 or a fast road:</strong> get safe first; <Link href="/blog/broken-down-on-the-m1-near-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">broken down on the M1 near Sheffield</Link> has the motorway steps.</li><li><strong>After a collision:</strong> start with <Link href="/blog/accident-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">what to do after a car accident in Sheffield</Link>.</li><li><strong>No keys:</strong> see <Link href="/blog/car-recovery-without-keys" className="text-primary font-semibold hover:opacity-80 transition-opacity">car recovery without keys</Link> and <Link href="/blog/lost-car-keys-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">lost car keys in Sheffield</Link>.</li></ul>
+</section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">What if the garage cannot receive it yet?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Agree another plan before arranging delivery. Do not send the car towards a closed workshop on the assumption that someone will find a place for it.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Ask whether the garage accepts out-of-hours deliveries and exactly how those work. An unlocked gate is not permission to leave a car. Get the unloading and key instructions from the receiving business.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If the car is safely parked and can remain there, discuss collection when the garage can accept it. If it cannot stay, ask about a move to another agreed address, such as home, followed by a separate garage move later.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Explain the whole plan when asking for a quote. Moving a car home and then to a workshop involves different arrangements from one direct journey. Do not assume the second trip is already part of the first booking.</p>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If the car has to stay where it is for now, our guide to <Link href="/blog/leaving-a-broken-down-car-on-the-road-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">leaving a broken-down car on the road in Sheffield</Link> explains what to check.</p>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Could a friend tow it with a rope instead?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Do not treat a rope as a simple substitute for a planned recovery. The vehicle's towing instructions, its condition and the road situation all need consideration. A short journey through Sheffield can still involve junctions, slopes and difficult stopping points.</p>
-<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Check the vehicle handbook before considering any towing method. Tell a recovery operator about the transmission and any steering or brake fault. Avoid assuming that a method which worked for another car is suitable for yours.</p>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Check the vehicle handbook before considering any towing method. Some automatics and four-wheel-drive cars must not be towed with their driven wheels on the road, so tell the operator which you have. Tell a recovery operator about the transmission and any steering or brake fault. Avoid assuming that a method which worked for another car is suitable for yours.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If you are unsure, discuss professional collection rather than experimenting. The aim is to get the car to the mechanic without creating another problem on the journey.</p>
-</section></div></article>{/* FAQ Section */}
+</section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">What if the garage is outside Sheffield?</h2><div className="h-1 w-10 bg-primary mb-6" />
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">A main dealer or specialist further away can still receive the car, but agree the drop-off time and who signs for it before booking, as the trip will take longer. Our guide to <Link href="/blog/long-distance-car-recovery-cost-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">long-distance car recovery costs</Link> explains what affects the quote, and <Link href="/services/long-distance-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">long-distance recovery</Link> is the service page.</p>
+</section>
+</div></article>{/* FAQ Section */}
         <section className="py-10 md:py-16 bg-surface-container-low px-4 md:px-6">
           <div className="max-w-3xl mx-auto">
             <div className="mb-8 text-center">
@@ -173,7 +230,7 @@ export default function CarTowedToGarageSheffieldPage() {
               <div className="h-1 w-12 bg-primary mx-auto"/>
             </div>
             <div className="flex flex-col gap-3">
-              {faqs.map(({ q, a }) => (<details key={q} className="group bg-surface-container-high border border-outline/20 rounded-xl overflow-hidden">
+              {faqs.map(({ q, a }, index) => (<details key={q} className="group bg-surface-container-high border border-outline/20 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none font-bold text-sm text-on-surface uppercase tracking-tight select-none hover:text-primary transition-colors">
                     {q}
                     <span className="material-symbols-outlined text-primary text-xl shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">
@@ -181,7 +238,7 @@ export default function CarTowedToGarageSheffieldPage() {
                     </span>
                   </summary>
                   <div className="px-5 pb-5 pt-1">
-                    <div className="text-on-surface-variant text-sm font-sans leading-relaxed">{a}</div>
+                    <div className="text-on-surface-variant text-sm font-sans leading-relaxed">{index < 6 ? a : linkedFaqAnswers[index - 6]}</div>
                   </div>
                 </details>))}
             </div>
@@ -204,3 +261,4 @@ export default function CarTowedToGarageSheffieldPage() {
     </>
   )
 }
+
