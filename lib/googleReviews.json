@@ -1,0 +1,40 @@
+{
+  "count": 134,
+  "rating": "4.9",
+  "reviews": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWUU5WSTFjMjlXWjJ0aU1USjJka2RFVUdkSlNVRRAB",
+      "link": "https://share.google/7kqlIQQYXmraWZ13z",
+      "name": "Gillian Goldstraw",
+      "details": "1 photo",
+      "avatar": {
+        "src": "/reviews/6fc15a049c-avatar.webp",
+        "width": 80,
+        "height": 80
+      },
+      "rating": 5,
+      "text": "Amazing service fast and efficient",
+      "photos": [
+        {
+          "src": "/reviews/6fc15a049c-photo1.webp",
+          "width": 640,
+          "height": 640
+        }
+      ]
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pkclNGWkxTV2c0VlhFeGNWRkRZWGhpVlhkM2VtYxAB",
+      "link": "https://share.google/ybGCb9AV97Jedwvp3",
+      "name": "Mohit Kundu",
+      "details": "1 review",
+      "avatar": {
+        "src": "/reviews/2047344019-avatar.webp",
+        "width": 80,
+        "height": 80
+      },
+      "rating": 5,
+      "text": "good lad",
+      "photos": []
+    }
+  ]
+}
