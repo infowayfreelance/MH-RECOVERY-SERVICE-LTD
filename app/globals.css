@@ -40,3 +40,14 @@ body {
 h1, h2, h3 {
   font-family: var(--font-heading);
 }
+
+/* Reserve the icon box before the icon font arrives, so ligature names do not shift the layout. */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 24px;
+  line-height: 1;
+}
