@@ -5,11 +5,11 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { SITE_URL, BUSINESS } from '@/lib/siteConfig';
 const title = "Been in a Car Accident in Sheffield? What to Do Next, and How Recovery Usually Works";
-const description = "What to do after a car accident in Sheffield: safety first, which details to exchange, when to call the police, and how vehicle recovery usually works.";
+const description = "After a car accident in Sheffield: safety first, the details to exchange, when to report it (24-hour rule) and how recovery works. Call 07799 180009.";
 const path = "/blog/accident-recovery-sheffield";
 const featuredImage = "/blog-accident-recovery-sheffield-featured.webp";
 export const metadata: Metadata = {
-    title: "Accident Recovery in Sheffield: What to Do Next", description,
+    title: "Accident Recovery Sheffield: What to Do Next | MH Recovery", description,
     alternates: { canonical: path },
     openGraph: { title, description, url: `${SITE_URL}${path}`, siteName: BUSINESS.name, locale: 'en_GB', type: 'article', images: [{ url: featuredImage, alt: title }] },
     twitter: { card: 'summary_large_image', title, description, images: [featuredImage] },
@@ -23,12 +23,33 @@ const breadcrumbSchema = {
     ],
 };
 const articleSchema = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    url: `${SITE_URL}${path}`, image: `${SITE_URL}${featuredImage}`,
-    dateModified: '2026-11-23',
-    author: { '@type': 'Organization', name: BUSINESS.name, url: SITE_URL },
-    publisher: { '@type': 'Organization', name: BUSINESS.name, url: SITE_URL },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://mhrecoveryserviceltd.co.uk/blog/accident-recovery-sheffield#article",
+  "headline": "Been in a Car Accident in Sheffield? What to Do Next, and How Recovery Usually Works",
+  "description": "After a car accident in Sheffield: safety first, the details to exchange, when to report it (24-hour rule) and how recovery works. Call 07799 180009.",
+  "url": "https://mhrecoveryserviceltd.co.uk/blog/accident-recovery-sheffield",
+  "image": "https://mhrecoveryserviceltd.co.uk/blog-accident-recovery-sheffield-featured.webp",
+  "inLanguage": "en-GB",
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "MH Recovery Service Ltd",
+    "url": "https://mhrecoveryserviceltd.co.uk"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MH Recovery Service Ltd",
+    "url": "https://mhrecoveryserviceltd.co.uk"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mhrecoveryserviceltd.co.uk/blog/accident-recovery-sheffield"
+  },
+  "about": {
+    "@id": "https://mhrecoveryserviceltd.co.uk/services/accident-recovery-sheffield"
+  }
 };
 const faqs = [
   {
@@ -58,16 +79,39 @@ const faqs = [
   {
     "q": "Can MH Recovery Service Ltd help after a Sheffield collision?",
     "a": "Yes. Contact MH Recovery Service Ltd about accident recovery in Sheffield and South Yorkshire. Explain the location, visible damage, access and destination. Say if you do not know whether the car will roll or steer."
+  },
+  {
+    "q": "I couldn't give my details at the scene. How long do I have to report it?",
+    "a": "The Highway Code says that if you don't give your name and address at the time of a collision that causes damage or injury, you must report it to the police as soon as reasonably practicable, and in any case within 24 hours (The Highway Code, rule 286)."
+  },
+  {
+    "q": "I hit a parked car and the owner isn't there. What should I do?",
+    "a": "You must still stop. Give your details to anyone with reasonable grounds to ask for them; if there is no one to give them to, report the collision to the police as soon as reasonably practicable and within 24 hours (The Highway Code, rule 286). Then arrange recovery if your own car can't be driven."
+  },
+  {
+    "q": "Can I leave the damaged car where it is and deal with it tomorrow?",
+    "a": "Only if it is parked legally and safely and isn't a danger to other road users. Our guide to leaving a broken-down car on the road in Sheffield explains what to check. If you're unsure, call 07799 180009 to talk about moving it."
+  },
+  {
+    "q": "Can you take the car straight to the garage my insurer names?",
+    "a": "Yes, if the garage can receive it. Give us the full address and a contact there, and check its opening times first. Our guide on getting your car towed to a garage in Sheffield covers what to arrange."
   }
 ];
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${SITE_URL}${path}#faq`,
   mainEntity: faqs.map(({ q, a }) => ({
     '@type': 'Question', name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 }
+const linkedFaqAnswers = [
+<>The Highway Code says that if you don&apos;t give your name and address at the time of a collision that causes damage or injury, you must report it to the police as soon as reasonably practicable, and in any case within 24 hours (<a href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" target="_blank" rel="noopener" className="text-primary font-semibold hover:opacity-80 transition-opacity">The Highway Code, rule 286</a>).</>,
+<>You must still stop. Give your details to anyone with reasonable grounds to ask for them; if there is no one to give them to, report the collision to the police as soon as reasonably practicable and within 24 hours (<a href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" target="_blank" rel="noopener" className="text-primary font-semibold hover:opacity-80 transition-opacity">The Highway Code, rule 286</a>). Then arrange recovery if your own car can&apos;t be driven.</>,
+<>Only if it is parked legally and safely and isn&apos;t a danger to other road users. Our guide to <Link href="/blog/leaving-a-broken-down-car-on-the-road-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">leaving a broken-down car on the road in Sheffield</Link> explains what to check. If you&apos;re unsure, call 07799 180009 to talk about moving it.</>,
+<>Yes, if the garage can receive it. Give us the full address and a contact there, and check its opening times first. Our guide on <Link href="/blog/how-to-get-car-towed-to-garage-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">getting your car towed to a garage in Sheffield</Link> covers what to arrange.</>
+];
 export default function AccidentRecoverySheffieldPage() {
   return (
     <>
@@ -96,7 +140,7 @@ export default function AccidentRecoverySheffieldPage() {
         </section>
 
 <article className="py-10 md:py-16 px-4 md:px-6"><div className="max-w-3xl mx-auto">
-<p className="text-on-surface-variant text-sm font-sans mb-6">Last updated: <time dateTime="2026-11-23">23 November 2026</time></p>
+<p className="text-on-surface-variant text-sm font-sans mb-6">Last updated: <time dateTime="2026-12-02">2 December 2026</time></p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">A collision can leave you standing beside a damaged car with several decisions to make at once. You may need to ring someone at home, speak to the other driver and work out whether the car can move.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">This guide to accident recovery in Sheffield puts those jobs in order. Start with people and traffic, then record what happened. Once the immediate danger has passed, you can decide who to call and where the vehicle should go.</p>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">What should you do first after a collision?</h2><div className="h-1 w-10 bg-primary mb-6" />
@@ -121,7 +165,7 @@ export default function AccidentRecoverySheffieldPage() {
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If safe, photograph the damage and the wider scene. Keep a note of the date, time and place. Speak factually; do not guess what caused the crash or agree responsibility at the roadside.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">For your own record, separate what you saw from what someone told you. For example, record that a wheel appears pushed backwards rather than trying to name a damaged part. You can pass on another person's account without treating it as your own observation.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If you have several photos, keep the originals together. Give your insurer the information it asks for and save any reference numbers with your notes. You should not have to recreate the whole conversation each time someone calls back.</p>
-<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If another driver leaves or refuses to give details, call 101 while still at the scene, as the police advise. Record whatever you can safely see. Do not follow them or put yourself at risk trying to get a better photograph.</p>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If another driver leaves or refuses to give details, call 101 while still at the scene, as the police advise. If you don&apos;t give your name and address at the scene, the Highway Code says you must report the collision to the police as soon as reasonably practicable, and in any case within 24 hours (<a href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" target="_blank" rel="noopener" className="text-primary font-semibold hover:opacity-80 transition-opacity">The Highway Code, rule 286</a>). Record whatever you can safely see. Do not follow them or put yourself at risk trying to get a better photograph.</p>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Does every bump need a police report?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Not every collision needs reporting, but certain circumstances do. South Yorkshire Police says a report is required if details could not be exchanged, someone was injured or you suspect the other person committed a driving offence.</p>
@@ -129,6 +173,11 @@ export default function AccidentRecoverySheffieldPage() {
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Use 999 for an emergency rather than waiting to complete an online form. For a non-emergency report, follow the reporting route on the police website. Keep your submission and reference number for your records.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Telling a recovery operator what happened does not replace reporting to the police or informing your insurer. These are separate conversations with different purposes. The recovery call concerns moving the vehicle; it does not settle your reporting duties.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">The MIB also advises contacting your insurer promptly, including when you do not intend to claim. Ask what information it needs from you and what you should do next under your policy.</p>
+</section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">What if you hit a parked car, a wall or an animal?</h2><div className="h-1 w-10 bg-primary mb-6" />
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">The duty to stop doesn&apos;t only apply when another driver is there. The Highway Code says you <strong>must stop</strong> after a collision that causes damage or injury to any other person, vehicle, animal or property (<a href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" target="_blank" rel="noopener" className="text-primary font-semibold hover:opacity-80 transition-opacity">The Highway Code, rule 286</a>).</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li><strong>Give your name, address and registration</strong> to anyone with reasonable grounds to ask for them.</li><li><strong>If there&apos;s nobody to give them to,</strong> report the collision to the police as soon as reasonably practicable, and in any case within 24 hours.</li><li><strong>Keep a note and photos</strong> of the damage and where it happened, as you would for any other collision.</li></ul>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Once that&apos;s done, think about your own car the same way: if you&apos;re not sure it is safe to drive, don&apos;t test it — arrange recovery.</p>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Can you drive it home if the engine still runs?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">An engine starting does not tell you whether the whole car is safe. After a collision, damaged steering, wheels, brakes or loose bodywork can make a short trip a poor choice.</p>
@@ -145,6 +194,7 @@ export default function AccidentRecoverySheffieldPage() {
 <ul className="list-disc pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li>Collection: the street, postcode or nearby landmark, plus which entrance reaches the car.</li><li>Vehicle: make, model and registration, with any damage you can see from safety.</li><li>Movement: whether you know it will roll and steer, and whether the keys are available.</li><li>Access: surrounding vehicles, a narrow approach or any restrictions you already know about.</li><li>Destination: the full address, who will receive it and whether that place is open.</li></ul>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">It is fine to say you do not know whether the wheels turn. Explain what you can see and leave the inspection to the operator. Do not release the handbrake or push a damaged car to find out.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Agree the destination before the vehicle leaves. If your insurer names a garage or another receiving address, pass that on. If you want it taken home, discuss access there as well as at the collection point.</p>
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Our guide on <Link href="/blog/how-to-get-car-towed-to-garage-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">getting your car towed to a garage in Sheffield</Link> covers booking the garage and handing over the keys.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">For a garage drop-off, ask who will accept the keys. A workshop name alone may leave the driver looking for the right entrance or person. Have a contact ready if the receiving business needs to explain where the vehicle should go.</p>
 </section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">How does collection usually work?</h2><div className="h-1 w-10 bg-primary mb-6" />
@@ -156,13 +206,20 @@ export default function AccidentRecoverySheffieldPage() {
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Before leaving, confirm where the car is going and how you will receive an update. Do not assume you can travel in the recovery vehicle; ask about your own onward arrangements separately.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Our <Link href="/services/car-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">car recovery service</Link> covers moving a car that cannot be driven. If a mechanical fault caused the stop without a collision, the <Link href="/services/breakdown-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">breakdown recovery page</Link> may better match what has happened.</p>
 </section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Can the car stay where it is until tomorrow?</h2><div className="h-1 w-10 bg-primary mb-6" />
+<p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Sometimes. A damaged car that is legally and safely parked, isn&apos;t blocking anyone and isn&apos;t leaking can often wait while you speak to your insurer. A car left on a busy road, a bend, a bus lane or a junction is a different matter. Our guide to <Link href="/blog/leaving-a-broken-down-car-on-the-road-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">leaving a broken-down car on the road in Sheffield</Link> explains what to check. If the collision happened on the motorway, read <Link href="/blog/broken-down-on-the-m1-near-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">broken down on the M1 near Sheffield</Link> for the motorway steps.</p>
+</section>
 <section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Should you call your insurer or arrange recovery yourself?</h2><div className="h-1 w-10 bg-primary mb-6" />
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Start with your insurer where practical, especially if you want to understand your cover before booking. You can also speak to a local recovery firm. Explain if another operator is already involved so the arrangements stay clear.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Ask your insurer whether it is arranging collection, whether it needs to approve a destination and what your policy covers. If you make your own booking, ask how that affects any claim. This guide cannot answer those policy questions for you.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">Do not treat a roadside opinion about blame as confirmation that someone else will pay. Recovery, repair and storage arrangements can involve different decisions. Ask who you are booking with, what you are agreeing to and what records to keep.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">No article can set storage terms for a vehicle it has not assessed or decide how long it will remain somewhere. Ask the receiving garage or operator about those arrangements directly. Keep their answers alongside your insurer's instructions.</p>
 <p className="text-on-surface-variant text-base font-sans leading-relaxed mb-4">If accounts differ between people involved, record each conversation and ask the relevant organisation to clarify its own position. Moving the car does not, by itself, resolve responsibility for the collision or the final insurance outcome.</p>
-</section></div></article>{/* FAQ Section */}
+</section>
+<section className="mb-10"><h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 text-on-surface">Quick checklist before you leave the scene</h2><div className="h-1 w-10 bg-primary mb-6" />
+<ul className="list-disc pl-6 space-y-2 mb-6 text-on-surface-variant text-base font-sans leading-relaxed"><li>Everyone is safe, and 999 has been called if anyone is hurt or the road is blocked.</li><li>Details exchanged, <strong>or</strong> you know you must report it to the police within 24 hours.</li><li>Photos of the damage and the scene, taken from somewhere safe.</li><li>Your insurer told, and any reference number saved.</li><li>You know whether the car is safe to drive; if not, <Link href="/services/accident-recovery-sheffield" className="text-primary font-semibold hover:opacity-80 transition-opacity">accident recovery</Link> is arranged, with the destination agreed.</li><li>Keys, medicines and anything you need tonight taken with you, if it is safe to reach them.</li></ul>
+</section>
+</div></article>{/* FAQ Section */}
         <section className="py-10 md:py-16 bg-surface-container-low px-4 md:px-6">
           <div className="max-w-3xl mx-auto">
             <div className="mb-8 text-center">
@@ -172,7 +229,7 @@ export default function AccidentRecoverySheffieldPage() {
               <div className="h-1 w-12 bg-primary mx-auto"/>
             </div>
             <div className="flex flex-col gap-3">
-              {faqs.map(({ q, a }) => (<details key={q} className="group bg-surface-container-high border border-outline/20 rounded-xl overflow-hidden">
+              {faqs.map(({ q, a }, index) => (<details key={q} className="group bg-surface-container-high border border-outline/20 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none font-bold text-sm text-on-surface uppercase tracking-tight select-none hover:text-primary transition-colors">
                     {q}
                     <span className="material-symbols-outlined text-primary text-xl shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">
@@ -180,7 +237,7 @@ export default function AccidentRecoverySheffieldPage() {
                     </span>
                   </summary>
                   <div className="px-5 pb-5 pt-1">
-                    <div className="text-on-surface-variant text-sm font-sans leading-relaxed">{a}</div>
+                    <div className="text-on-surface-variant text-sm font-sans leading-relaxed">{index < 7 ? a : linkedFaqAnswers[index - 7]}</div>
                   </div>
                 </details>))}
             </div>
@@ -203,3 +260,4 @@ export default function AccidentRecoverySheffieldPage() {
     </>
   )
 }
+
